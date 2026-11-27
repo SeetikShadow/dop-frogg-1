@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 24px;
+            background-color: #f4f5f7;
+        }
+
+        .book-list-box {
+            max-width: 760px;
+            background-color: #fcf7ee;
+            border: 1.5px solid #e2c799;
+            border-radius: 10px;
+            padding: 14px 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .book-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            user-select: none;
+        }
+
+        .book-item {
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .book-item:hover {
+            background-color: rgba(255, 165, 0, 0.12);
+        }
+
+        .selected {
+            color: #e65100;
+            background-color: rgba(255, 152, 0, 0.22);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="book-list-box">
+        <ul id="bookList" class="book-list">
+            <li class="book-item">1. "JavaScript for Kids: A Playful Introduction to Programming" by Nick Morgan</li>
+            <li class="book-item">2. "Eloquent JavaScript: A Modern Introduction to Programming" by Marijn Haverbeke</li>
+            <li class="book-item">3. "JavaScript: The Good Parts" by Douglas Crockford</li>
+            <li class="book-item">4. "You Don't Know JS" by Kyle Simpson</li>
+            <li class="book-item">5. "Programming JavaScript Applications: Robust Web Architecture with Node, HTML5, and Moderns JS Libraries" by Eric Elliott</li>
+            <li class="book-item">6. "Effective JavaScript: 68 Specific Ways to Harness the Power of JavaScript" by David Herman</li>
+            <li class="book-item">7. "JavaScript: The Definitive Guide" by David Flanagan</li>
+        </ul>
+    </div>
+
+    <script>
+        let bookList = document.querySelector("#bookList");
+        let items = Array.from(bookList.querySelectorAll(".book-item"));
+        let lastClickedItem = null;
+
+        bookList.addEventListener("click", function (event) {
+            let clickedItem = event.target.closest(".book-item");
+            if (!clickedItem) return;
+
+            if (event.shiftKey && lastClickedItem) {
+                let startIndex = items.indexOf(lastClickedItem);
+                let endIndex = items.indexOf(clickedItem);
+                let min = Math.min(startIndex, endIndex);
+                let max = Math.max(startIndex, endIndex);
+
+                for (let i = min; i <= max; i++) {
+                    items[i].classList.add("selected");
+                }
+            } else if (event.ctrlKey || event.metaKey) {
+                clickedItem.classList.toggle("selected");
+                lastClickedItem = clickedItem;
+            } else {
+                items.forEach(item => item.classList.remove("selected"));
+                clickedItem.classList.add("selected");
+                lastClickedItem = clickedItem;
+            }
+        });
+    </script>
+</body>
+
+</html>
